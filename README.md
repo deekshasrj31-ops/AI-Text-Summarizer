@@ -1,47 +1,98 @@
-# AI Text Summarizer
+# AI Text Summarizer 🚀
 
-A beginner-friendly Generative AI internship project that summarizes text files into three concise bullet points using an LLM API.
+A beginner-friendly AI-powered text summarization tool built using Python and Google Gemini API.
 
 ## Features
-- Summarizes text into 3 bullet points.
-- Reads text from `.txt` files.
-- Handles missing files and API errors.
-- Provides a command-line interface.
-- Keeps API credentials outside the source code.
+
+- Summarizes text files using Google Gemini.
+- Generates concise summaries in 3 bullet points.
+- Secure API key management using `.env`.
+- Handles missing files and invalid inputs.
+- Interactive command-line interface.
+- Type `quit` to exit the application.
 
 ## Technologies Used
+
 - Python
 - Google Gemini API
-- Google Gen AI SDK
-- python-dotenv
+- Google GenAI SDK
+- Python-dotenv
 - Git and GitHub
 
 ## Installation
 
-1. Clone the repository.
-2. Create a virtual environment.
-3. Install dependencies:
+1. Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+2. Navigate to the project folder:
+
+```bash
+cd AI-Text-Summarizer
+```
+
+3. Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+4. Activate it on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+5. Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Create a `.env` file and configure your API key using the provider's approved setup.
+## API Key Setup
 
-5. Run the application:
+1. Generate a Gemini API key from [Google AI Studio](https://aistudio.google.com/).
+2. Create a `.env` file in the project directory.
+3. Add your API key:
+
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+**Never share or upload your API key.**
+
+## Run the Project
 
 ```bash
 python main.py
 ```
 
-## Usage
+Enter the path of a `.txt` file when prompted.
 
-Enter the path of a `.txt` file when prompted. The application will display its summary. Type `quit` to exit.
+Type `quit` to exit.
 
-## Security
+## Project Structure
 
-Never upload your `.env` file or expose your API credentials on GitHub.
+```text
+AI-Text-Summarizer/
+├── main.py
+├── .env
+├── .gitignore
+├── requirements.txt
+├── README.md
+└── sample.txt/article.txt
+```
+
+## Learning Outcomes
+
+- Understanding LLM API integration.
+- Managing API keys securely.
+- Working with Python functions and exceptions.
+- Building command-line applications.
+- Using Git and GitHub for version control.
 
 ## Author
 
-Generative AI Internship – Week 1 Project
+Created as part of Week 1 of my Generative AI Internship at SkillMe.
