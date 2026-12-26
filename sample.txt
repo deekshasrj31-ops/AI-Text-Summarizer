@@ -1,0 +1,7 @@
+Artificial Intelligence is transforming the world.
+It helps computers perform tasks that usually
+require human intelligence. Machine learning is
+a part of AI that allows computers to learn from
+data. Generative AI can create text, images and
+other content. AI is widely used in education,
+healthcare and business.
