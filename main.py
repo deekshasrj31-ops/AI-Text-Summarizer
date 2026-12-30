@@ -1,69 +1,105 @@
 
-import os
-from dotenv import load_dotenv
-from google import genai
+from document_processor import (
+    split_sections,
+    summarize_document,
+    extract_key_points,
+    generate_quiz
+)
 
-# Load environment variables from .env
-load_dotenv()
-
-API_KEY = os.getenv("GEMINI_API_KEY")
-
-
-def summarize(text):
-    """Generate a summary in exactly 3 bullet points."""
-
-    if not API_KEY:
-        raise ValueError("Gemini API key is missing. Check your .env file.")
-
-    if not text.strip():
-        raise ValueError("Input text cannot be empty.")
-
-    client = genai.Client(api_key=API_KEY)
-
-    prompt = f"""
-    Summarize the following text in exactly 3
-    clear and concise bullet points.
-
-    Text:
-    {text}
-    """
-
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=prompt
-    )
-
-    if not response.text:
-        raise RuntimeError("The AI returned an empty response.")
-
-    return response.text
+from conversation import Conversation
 
 
 def main():
-    print("===== AI TEXT SUMMARIZER =====")
-    print("Enter a .txt file path or type 'quit' to exit.")
 
+    print("\n========== DOCUMIND AI ==========")
+    print("Your Personal AI Document Assistant")
+
+    # Get document path
+    file_path = input("\nEnter your .txt file path: ").strip()
+
+    try:
+        with open(file_path, "r", encoding="utf-8") as file:
+            text = file.read()
+
+        if not text.strip():
+            print("Error: Document is empty.")
+            return
+
+    except FileNotFoundError:
+        print("Error: File not found.")
+        return
+
+    except OSError as error:
+        print(f"File error: {error}")
+        return
+
+    # Split document into sections
+    sections = split_sections(text)
+
+    print(f"\nDocument divided into {len(sections)} sections.")
+
+    if not sections:
+        print("No sections found.")
+        return
+
+    # Generate combined summary
+    try:
+        summary = summarize_document(sections)
+
+    except Exception as error:
+        print(f"Summary error: {error}")
+        return
+
+    # Create conversation object
+    conversation = Conversation(summary)
+
+    # Display menu
     while True:
-        file_path = input("\nFile path: ").strip()
 
-        if file_path.lower() == "quit":
-            print("Thank you for using AI Text Summarizer!")
-            break
+        print("\n========== DOCUMIND MENU ==========")
+        print("1. Summarize Document")
+        print("2. Extract Key Points")
+        print("3. Generate Quiz")
+        print("4. Ask Follow-up Question")
+        print("5. Exit")
+
+        choice = input("\nEnter your choice: ").strip()
 
         try:
-            with open(file_path, "r", encoding="utf-8") as file:
-                text = file.read()
 
-            summary = summarize(text)
+            if choice == "1":
 
-            print("\n===== SUMMARY =====")
-            print(summary)
+                print("\n===== DOCUMENT SUMMARY =====")
+                print(summary)
 
-        except FileNotFoundError:
-            print("Error: File not found. Check the file path.")
+            elif choice == "2":
 
-        except ValueError as error:
-            print(f"Input Error: {error}")
+                print("\n===== KEY POINTS =====")
+                points = extract_key_points(summary)
+                print(points)
+
+            elif choice == "3":
+
+                print("\n===== QUIZ QUESTIONS =====")
+                quiz = generate_quiz(summary)
+                print(quiz)
+
+            elif choice == "4":
+
+                question = input("\nAsk your question: ")
+
+                answer = conversation.ask(question)
+
+                print("\n===== DOCUMIND ANSWER =====")
+                print(answer)
+
+            elif choice == "5":
+
+                print("\nThank you for using DocuMind AI!")
+                break
+
+            else:
+                print("Invalid choice. Please select 1 to 5.")
 
         except Exception as error:
             print(f"Something went wrong: {error}")

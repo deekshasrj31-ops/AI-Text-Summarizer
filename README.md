@@ -1,98 +1,67 @@
-# AI Text Summarizer 🚀
+# DocuMind – Document Q&A Tool with Retrieval
 
-A beginner-friendly AI-powered text summarization tool built using Python and Google Gemini API.
+## About the Project
+DocuMind is an AI-powered document assistant that helps users understand long text documents. It can summarize documents, extract important points, generate quiz questions, and answer follow-up questions.
 
 ## Features
-
-- Summarizes text files using Google Gemini.
-- Generates concise summaries in 3 bullet points.
-- Secure API key management using `.env`.
-- Handles missing files and invalid inputs.
-- Interactive command-line interface.
-- Type `quit` to exit the application.
+- Splits documents into smaller sections.
+- Generates summaries of individual sections.
+- Combines section summaries into one final summary.
+- Extracts 5–8 important key points.
+- Generates 3–5 quiz questions with answers.
+- Supports follow-up questions using document context.
 
 ## Technologies Used
-
 - Python
 - Google Gemini API
-- Google GenAI SDK
-- Python-dotenv
-- Git and GitHub
+- python-dotenv
+- Regular Expressions
 
 ## Installation
 
-1. Clone the repository:
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-2. Navigate to the project folder:
-
-```bash
-cd AI-Text-Summarizer
-```
-
-3. Create a virtual environment:
-
-```bash
-python -m venv .venv
-```
-
-4. Activate it on Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-5. Install dependencies:
+1. Clone the repository.
+2. Open the project folder in VS Code.
+3. Install the required libraries:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## API Key Setup
-
-1. Generate a Gemini API key from [Google AI Studio](https://aistudio.google.com/).
-2. Create a `.env` file in the project directory.
-3. Add your API key:
+4. Create a `.env` file in the project folder and add your Gemini API key:
 
 ```env
 GEMINI_API_KEY=your_api_key_here
 ```
 
-**Never share or upload your API key.**
+Do not upload your `.env` file to GitHub.
 
-## Run the Project
+## How to Run
+
+Run the application using:
 
 ```bash
 python main.py
 ```
 
-Enter the path of a `.txt` file when prompted.
-
-Type `quit` to exit.
+Follow the instructions displayed in the terminal.
 
 ## Project Structure
 
 ```text
-AI-Text-Summarizer/
+DocuMind/
+│
 ├── main.py
+├── prompts.py
+├── document_processor.py
+├── conversation.py
+├── sample.txt
+├── requirements.txt
 ├── .env
 ├── .gitignore
-├── requirements.txt
-├── README.md
-└── sample.txt/article.txt
+└── README.md
 ```
 
-## Learning Outcomes
-
-- Understanding LLM API integration.
-- Managing API keys securely.
-- Working with Python functions and exceptions.
-- Building command-line applications.
-- Using Git and GitHub for version control.
-
-## Author
-
-Created as part of Week 1 of my Generative AI Internship at SkillMe.
+## Future Improvements
+- Support for PDF and DOCX documents.
+- Improved document retrieval.
+- Better question-answering capabilities.

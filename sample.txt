@@ -1,33 +1,33 @@
-Sacchi, you are one of those people who may not always
-express everything they feel, but there is so much going
-on inside their heart and mind.
+# Artificial Intelligence
 
-You have dreams that are bigger than your circumstances,
-expectations that sometimes feel heavier than your shoulders
-can carry, and a heart that still hopes for the best
-even after experiencing disappointment.
+Artificial Intelligence is a branch of computer science.
+It focuses on creating machines that can perform tasks
+that usually require human intelligence.
 
-You overthink your decisions, sometimes compare your journey
-with others, and wonder whether you are doing enough
-or whether you are falling behind.
+These tasks include learning, reasoning,
+problem-solving, and decision-making.
 
-But the truth is that everyone's journey is different,
-and just because someone else seems to be moving faster
-doesn't mean you are going in the wrong direction.
 
-You have faced situations that you never expected,
-dealt with changes you never planned, and experienced
-moments when things didn't turn out the way you wanted.
+# Machine Learning
 
-Still, you keep trying to learn new things,
-explore opportunities, improve yourself, and build
-a future that makes your family proud.
+Machine Learning is a subset of Artificial Intelligence.
+It allows computers to learn from data.
+It helps systems improve their performance
+without being explicitly programmed for every task.
 
-You don't have to figure out your entire life in one day.
-You don't have to be perfect, and you don't have to
-compete with everyone around you.
 
-Keep working towards your dreams,
-because you deserve the opportunity to build a life
-that makes you happy, confident, independent,
-and proud of yourself. 
+# Deep Learning
+
+Deep Learning is a subset of Machine Learning.
+It uses artificial neural networks with multiple layers.
+It is commonly used in image recognition,
+speech processing, and natural language processing.
+
+
+# Applications of AI
+
+Artificial Intelligence is used in healthcare,
+education, banking, transportation, and entertainment.
+
+It helps automate tasks, analyze large amounts of data,
+and support better decision-making.
